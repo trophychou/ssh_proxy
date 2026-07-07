@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH Proxy - 管理控制台</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>SSH Proxy 管理控制台</h1>
+            <div class="header-info">
+                <span id="server-status" class="status-indicator">●</span>
+                <span id="uptime">运行中</span>
+            </div>
+        </header>
+
+        <!-- Navigation tabs -->
+        <nav class="nav-tabs">
+            <button class="tab active" data-tab="dashboard">仪表盘</button>
+            <button class="tab" data-tab="sessions">会话管理</button>
+            <button class="tab" data-tab="filters">过滤规则</button>
+            <button class="tab" data-tab="audit">审计日志</button>
+        </nav>
+
+        <!-- Dashboard tab -->
+        <section id="tab-dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">活跃会话</div>
+                    <div class="stat-value" id="stat-active-sessions">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">总会话数</div>
+                    <div class="stat-value" id="stat-total-sessions">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">已处理命令</div>
+                    <div class="stat-value" id="stat-cmds-processed">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">已拦截命令</div>
+                    <div class="stat-value danger" id="stat-cmds-blocked">0</div>
+                </div>
+            </div>
+            <div class="section">
+                <h2>系统信息</h2>
+                <table class="info-table">
+                    <tr><td>版本</td><td id="info-version">-</td></tr>
+                    <tr><td>监听地址</td><td id="info-listen">-</td></tr>
+                    <tr><td>Web 端口</td><td id="info-webport">-</td></tr>
+                    <tr><td>过滤规则数</td><td id="info-rules">-</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sessions tab -->
+        <section id="tab-sessions" class="tab-content">
+            <div class="toolbar">
+                <button id="btn-refresh-sessions">刷新</button>
+                <span id="sessions-count" class="count-badge">0 个会话</span>
+            </div>
+            <table class="data-table" id="sessions-table">
+                <thead>
+                    <tr>
+                        <th>会话ID</th>
+                        <th>状态</th>
+                        <th>客户端IP</th>
+                        <th>用户</th>
+                        <th>后端</th>
+                        <th>通道数</th>
+                        <th>连接时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="sessions-tbody">
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Filters tab -->
+        <section id="tab-filters" class="tab-content">
+            <div class="toolbar">
+                <button id="btn-reload-filters">重新加载规则</button>
+                <span id="filters-count" class="count-badge">0 条规则</span>
+            </div>
+            <table class="data-table" id="filters-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>名称</th>
+                        <th>模式</th>
+                        <th>匹配类型</th>
+                        <th>动作</th>
+                        <th>优先级</th>
+                        <th>状态</th>
+                    </tr>
+                </thead>
+                <tbody id="filters-tbody">
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Audit tab -->
+        <section id="tab-audit" class="tab-content">
+            <div class="toolbar">
+                <button id="btn-refresh-audit">刷新</button>
+            </div>
+            <table class="data-table" id="audit-table">
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>会话ID</th>
+                        <th>用户</th>
+                        <th>后端</th>
+                        <th>命令</th>
+                        <th>动作</th>
+                    </tr>
+                </thead>
+                <tbody id="audit-tbody">
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/sessions.js"></script>
+    <script src="/js/stats.js"></script>
+    <script src="/js/filters.js"></script>
+</body>
+</html>

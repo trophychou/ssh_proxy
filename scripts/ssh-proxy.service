@@ -1,0 +1,13 @@
+[Unit]
+Description=SSH Proxy Server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/ssh_proxy_main -c /etc/ssh_proxy/ssh_proxy.conf
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

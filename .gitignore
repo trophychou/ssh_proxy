@@ -1,0 +1,35 @@
+# Claude Code
+.claude/
+
+# Build artifacts
+build/
+bin/
+*.o
+*.d
+*.exe
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+gui/build/
+gui/dist/
+
+# Logs
+logs/
+*.log
+
+# Temporary
+*.tmp
+*.bak
